@@ -1,6 +1,6 @@
 ## SCANS output description
 
-- info that can be found in detailed/merged files for each method
+- info that can be found in detailed/merged files for each method + criterias that could be interesting (distance PCG-lnc,lnc classification, coverage/sequence identity ...)
 - info that can be found in global final result on all methods (when script added)
 
 ## Synteny Methods explanation
@@ -29,3 +29,27 @@ This classification is found in detailed output: `scans_results/method2/syntenyB
 
 
 ## Sequence Alignment Method 3 filters
+--biotype [mRNA|lncRNA|all]  Biotype to analyze (default: lncRNA)
+  --flank [0.0-1.0]            Flank fraction for liftoff (default: 0)
+  --coverage [0.0-1.0]         Coverage fraction for liftoff (default: 0.5)
+  --identity [0.0-1.0]         Sequence identity fraction for liftoff (default: 0)
+
+#### Part 1 : liftoff analysis
+LIFTOFF_DIR="$COMPDIR"/liftoff_flank"$FLANK"
+    LO_OUT=liftoff_"$QUERY_SP"_to_"$TARGET_SP"_flank"$FLANK".gtf
+data not removed => annotated on file
+
+#### Part 2: filter results 
+LO_FILTER="$COMPDIR"/$(basename $LO_OUT2 .gtf)_filtered.gtf
+remove data accroding cut-off + removal of extra copy if any
+plot coverage
+
+#### Part 3:
+-  figure with possibilities (meeting presentation)
+bedtools intersect with default fraction ~1bp
+give 3 final files: 
+- unmapped query genes
+- mapped_unknown genes
+- mapped_known genes
++ isoforms
+overlapping fraction info on files
