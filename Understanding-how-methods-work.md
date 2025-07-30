@@ -1,9 +1,4 @@
-## SCANS output description
-
-- info that can be found in detailed/merged files for each method + criterias that could be interesting (distance PCG-lnc,lnc classification, coverage/sequence identity ...)
-- info that can be found in global final result on all methods (when script added)
-
-## Synteny Methods explanation
+## Synteny Methods
 
 Synteny methods are based on scripts developped by Fabien Degalez ([Cross-species orthology detection of long non-coding RNAs (lncRNA) through 13 species using genomic and functional annotations. Degalez et al., 2024. bioRchiv](https://www.biorxiv.org/content/10.1101/2024.10.03.616473v1.full)).
 
@@ -28,28 +23,26 @@ This classification is found in detailed output: `scans_results/method2/syntenyB
 - Divg => lnc and PCG are on different strands and divergent
 
 
-## Sequence Alignment Method 3 filters
---biotype [mRNA|lncRNA|all]  Biotype to analyze (default: lncRNA)
-  --flank [0.0-1.0]            Flank fraction for liftoff (default: 0)
-  --coverage [0.0-1.0]         Coverage fraction for liftoff (default: 0.5)
-  --identity [0.0-1.0]         Sequence identity fraction for liftoff (default: 0)
+## Sequence Alignment Method
+### output files
+The method 3 based on sequence alignment produces several output files per analyzed species pair:
+- liftoff output files: `liftoff_species1_to_species2_flankX.gtf` with and without filtering
+- alignment_analysis output files: `mapped_knownGenes.txt`, `mapped_unknownGenes.txt` and `unmapped_genes.txt` (see Figure below to explain these files)
 
-#### Part 1 : liftoff analysis
-LIFTOFF_DIR="$COMPDIR"/liftoff_flank"$FLANK"
-    LO_OUT=liftoff_"$QUERY_SP"_to_"$TARGET_SP"_flank"$FLANK".gtf
-data not removed => annotated on file
+<height="600" alt="figure_method3" src="/Users/abesson/Documents/PROJETS/MODULE_FEELNC/figure_scans_github" />
 
-#### Part 2: filter results 
-LO_FILTER="$COMPDIR"/$(basename $LO_OUT2 .gtf)_filtered.gtf
-remove data accroding cut-off + removal of extra copy if any
-plot coverage
+- liftoff output figure to visualize sequence alignments in term of coverage relative to sequence identity
 
-#### Part 3:
--  figure with possibilities (meeting presentation)
-bedtools intersect with default fraction ~1bp
-give 3 final files: 
-- unmapped query genes
-- mapped_unknown genes
-- mapped_known genes
-+ isoforms
-overlapping fraction info on files
+<height="600" alt="cov_id_liftoff" src="/path/to/figure" />
+
+### avalable options
+Several options are avalable:
+- `biotype` to analyze lncRNA only, mRNA only or both
+- `flank` to determine amount of flanking sequence to align as a fraction of gene length. This can improve gene alignment where gene structure differs between target and reference (liftoff option)
+- `coverage` to set cut-off on coverage
+- `identity` to set cut-off on sequence identity
+
+Coverage and identity are liftoff options. Liftoff output file `liftoff_species1_to_species2_flank0.gtf` contains all date without cut-off while the `filtered.gtf` file contains all results according coverage and identity cut-off settled and extra copy are removed.
+
+### Bedtools intersect usage
+Bedtools intersect is used with default fraction set at ~1bp => option to add to custom this value
