@@ -13,7 +13,7 @@ Important additional information:
 - distance between lncRNA and PCGs
 - lncRNA orthology type (`orthology_type`): one_to_one, one_to_many, many_to_one...
 
-<height="600" alt="cov_id_liftoff" src="/path/to/figure" />
+<img width="1235" height="211" alt="method1_detailed" src="https://github.com/user-attachments/assets/21064a49-0c39-4743-84d7-fbc4728cf9b4" />
 
 Global results for synteny method 1 are saved in `scans_results/method1/mergedSyntenyBySpecies`.
 There is one file per query species recapitulating all orthologies determined in all target species:
@@ -22,17 +22,17 @@ There is one file per query species recapitulating all orthologies determined in
 - lncRNA orthology type between query and target species
 - `profilIndication` recapitulates the number of orthology for each query lncRNAs by orthology type (i.e. `one_to_one:2` means that query lncRNA is orthologous to one lncRNA in 2 target species)
 
-<height="600" alt="cov_id_liftoff" src="/path/to/figure" />
+<img width="840" height="119" alt="method1_global" src="https://github.com/user-attachments/assets/dfecfe62-27a5-46c8-bb04-1a17c2a1f101" />
 
 ### Method 2
 Detailed results for synteny method 2 are saved in `scans_results/method2/syntenyByPairFeelnc`.
 In these files, lncRNA and its closest PCG gene_id for query species are associated to their orthologous lncRNA-PCG in the target species. 
 Important additional information:
-- classification of lncRNA compared to PCG (`conf`) determined by FEELnc: lincConv, lincDivg, lncgConv (see [FEELnc classification](./Understanding-how-methods-work.md))
+- classification of lncRNA compared to PCG (`conf`) determined by FEELnc: lincConv, lincDivg, lncgConv (see [FEELnc classification](https://github.com/IGDRion/scans/wiki/Understanding-how-methods-work#synteny-methods))
 - distance between lncRNA and PCG
 - lncRNA orthology type (`orthology_type`): one_to_one, one_to_many, many_to_one...
 
-<height="600" alt="cov_id_liftoff" src="/path/to/figure" />
+<img width="1161" height="196" alt="method2_detailed" src="https://github.com/user-attachments/assets/a5aa448c-919b-40b5-ba60-de165e4b5e17" />
 
 Global results for synteny method 2 are saved in `scans_results/method1/mergedSyntenyBySpeciesFeelnc`.
 There is one file per query species recapitulating all orthologies determined in all target species:
@@ -41,7 +41,7 @@ There is one file per query species recapitulating all orthologies determined in
 - lncRNA orthology type between query and target species
 - `profilIndication` recapitulates the number of orthology for each query lncRNAs by orthology type (i.e. `one_to_one:2` means that query lncRNA is orthologous to one lncRNA in 2 target species)
 
-<height="600" alt="cov_id_liftoff" src="/path/to/figure" />
+<img width="780" height="104" alt="method2_global" src="https://github.com/user-attachments/assets/d0f2e544-9e0e-44e1-a58a-42bf992fd33e" />
 
 ### Method 3
 Detailed results for sequence alignment method 3 are saved in `scans_results/query_species/query_to_target_lncRNA/alignment_analysis/query_to_target_mapped_knownGenes.txt`.
@@ -51,3 +51,5 @@ Important additional information:
 - gene_biotype of the aligned target feature
 - if aligned lncRNAs are in the same or antisense strand (`strand_match`) 
 - lncRNA orthology type (`query_gene_classif`): one_to_one, one_to_many, many_to_one...
+
+<img width="1153" height="181" alt="method3_detailed" src="https://github.com/user-attachments/assets/f7534f93-37b8-4cd6-a5ed-e9a1bca085f3" />
