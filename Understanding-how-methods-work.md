@@ -29,14 +29,15 @@ The method 3 based on sequence alignment produces several output files per analy
 - liftoff output files: `liftoff_species1_to_species2_flankX.gtf` with and without filtering
 - alignment_analysis output files: `mapped_knownGenes.txt`, `mapped_unknownGenes.txt` and `unmapped_genes.txt` (see Figure below to explain these files)
 
-<height="600" alt="figure_method3" src="/Users/abesson/Documents/PROJETS/MODULE_FEELNC/figure_scans_github" />
+<img height="600" alt="figure_scans_github" src="https://github.com/user-attachments/assets/e8badcba-95d8-4d03-90b5-34a0e88897d9" />
 
 - liftoff output figure to visualize sequence alignments in term of coverage relative to sequence identity
 
-<height="600" alt="cov_id_liftoff" src="/path/to/figure" />
+<img height="400" alt="liftoff_plot_coverage_seqID" src="https://github.com/user-attachments/assets/6b27d271-b0e9-4659-b934-c50267c7145b" />
 
-### avalable options
-Several options are avalable:
+
+### Available options
+Several options are available:
 - `biotype` to analyze lncRNA only, mRNA only or both
 - `flank` to determine amount of flanking sequence to align as a fraction of gene length. This can improve gene alignment where gene structure differs between target and reference (liftoff option)
 - `coverage` to set cut-off on coverage
@@ -45,4 +46,4 @@ Several options are avalable:
 Coverage and identity are liftoff options. Liftoff output file `liftoff_species1_to_species2_flank0.gtf` contains all date without cut-off while the `filtered.gtf` file contains all results according coverage and identity cut-off settled and extra copy are removed.
 
 ### Bedtools intersect usage
-Bedtools intersect is used with default fraction set at ~1bp => option to add to custom this value
+Bedtools intersect is used with default fraction set at ~1bp. The option to custom this value is not available for now but the overlap fraction is indicated in `mapped_knownGenes.txt` files (see [section](https://github.com/IGDRion/scans/wiki/Understanding-output-files#method-3))
