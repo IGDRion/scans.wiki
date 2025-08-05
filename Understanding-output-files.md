@@ -53,3 +53,13 @@ Important additional information:
 - lncRNA orthology type (`query_gene_classif`): one_to_one, one_to_many, many_to_one...
 
 <img width="1153" height="181" alt="method3_detailed" src="https://github.com/user-attachments/assets/f7534f93-37b8-4cd6-a5ed-e9a1bca085f3" />
+
+Global results for synteny method 3 are saved in `scans_results/method3/mergedseqAlignBySpecies`.
+There is one file per query species recapitulating all orthologies determined in all target species:
+- lncRNA gene_id of query species
+- orthologous gene_id (lncRNA or mRNA) in each target species
+- lncRNA orthology type between query and target species
+- `profilIndication` recapitulates the number of orthology for each query lncRNAs by orthology type
+- `biotypeIndication` recapitulates the biotype of all orthologous target genes (i.e. `lncRNA:1,mRNA:1` means that query lncRNA is orthologous to one lncRNA in one target species and to one mRNA in one another target species)
+
+<img width="968" height="132" alt="Capture d’écran 2025-08-05 à 16 47 18" src="https://github.com/user-attachments/assets/42c861d9-94cf-4117-8124-f7f3081a2922" />
