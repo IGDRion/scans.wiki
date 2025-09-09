@@ -5,6 +5,7 @@
 Clone SCANS git repository
 ```
 git clone https://github.com/IGDRion/scans.git
+cd scans/
 ```
 Go to scans repository and export SCANSPATH variable
 ```
@@ -24,8 +25,8 @@ conda activate ./SCANS_ENV
 ### Test with toy dataset
 
 ```
-cd toy_data
-tar -xvzf sequence/*.tar.gz
+cd toy_data/
+for i in sequence/*gz; do tar -xzvf $i; done
 
 # format input data
 format_input_files.sh --config config.txt --output . --orthology orthology
