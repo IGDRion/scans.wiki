@@ -7,11 +7,7 @@ Clone SCANS git repository
 git clone https://github.com/IGDRion/scans.git
 cd scans/
 ```
-Go to scans repository and export SCANSPATH variable
-```
-export SCANSPATH=${PWD}
-export PATH=$PATH:${SCANSPATH}/bin/
-```
+
 Create a new environment containing SCANS dependencies
 ```
 bash create_SCANS_env.sh
@@ -20,6 +16,12 @@ bash create_SCANS_env.sh
 To activate it
 ```
 conda activate ./SCANS_ENV
+```
+
+Go to scans repository and export SCANSPATH variable
+```
+export SCANSPATH=${PWD}
+export PATH=$PATH:${SCANSPATH}/bin/
 ```
 
 ### Test with toy dataset
