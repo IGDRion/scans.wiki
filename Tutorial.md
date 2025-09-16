@@ -30,14 +30,14 @@ export PATH=$PATH:${SCANSPATH}/bin/
 cd toy_data/
 for i in sequence/*gz; do tar -xzvf $i; done
 
-# format input data
-format_input_files.sh --config config.txt --output . --orthology orthology
+# format gtf input data (orthology files already formatted)
+format_input_files.sh --config config.txt --output .
 
 # synteny analysis method 1
-perform_synteny.sh --config config.txt --output . --orthology scans_results/input_data/orthology --synteny method1
+perform_synteny.sh --config config.txt --output . --orthology orthology --synteny method1
 
 # synteny analysis method 2
-perform_synteny.sh --config config.txt --output . --orthology scans_results/input_data/orthology --synteny method2
+perform_synteny.sh --config config.txt --output . --orthology orthology --synteny method2
 
 # sequence alignment analysis method 3
 perform_seq_alignment.sh --config config.txt --output . --biotype lncRNA --coverage 0.5
