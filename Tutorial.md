@@ -36,7 +36,7 @@ format_input_files.sh --config config.txt --output .
 # synteny analysis method 1
 perform_synteny.sh --config config.txt --output . --orthology orthology --synteny method1
 
-# synteny analysis method 2
+# synteny analysis method 2 (could take few minutes)
 perform_synteny.sh --config config.txt --output . --orthology orthology --synteny method2
 
 # sequence alignment analysis method 3
